@@ -1,4 +1,6 @@
+<html lang="en">
 <head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
 	<title>YEEEEEEEEEAH YOU WANT THESE KINDS OF GAMES YEAAH WELL HERE YOU CAN HAVE IT FREE OF ROBLOX LAUNCHER REQUIREMENT EAT IT WHILE YOU CAN MOTHERFUCKER</title>
 	<style>
 	
@@ -45,57 +47,60 @@
 	<button id="export" onclick="exportus()" style="position: fixed; font-size: 20px; background-color: gray; border: 4px black solid;">Export</button>
 	<button id="import" onclick="importus()" style="position: fixed; font-size: 20px; background-color: gray; border: 4px black solid;">Import</button>
 	<button id="hardReset" onclick="hardReset();" style="position: fixed; font-size: 20px; background-color: gray; border: 4px black solid;">HARD RESET</button>
-	<button id="toggleOptions" onclick="toggleOptions()" style="position: fixed; transform:rotate(180deg);font-size: 20px; background-color: gray; border: 4px black solid;">v</button>
+	<button id="toggleOptions" onclick="toggleOptions()" style="z-index: 1; position: fixed; transform:rotate(180deg);font-size: 20px; background-color: gray; border: 4px black solid;">v</button>
 	<button id="pause" onclick="position: fixed; selectElement('pause').innerHTML = selectElement('pause').innerHTML=='PAUSE'?'START':'PAUSE';" style="top:800;left:50;position:fixed;height:100px;width:100px;">PAUSE</button>
-	<div id="saveText" style="position: fixed; top: 0; left: 0;">Pick a Save File first</div>
+	<div id="saveText" style="position: fixed;">Pick a Save File first</div>
+	<div id="pointsList" style="text-align: left; font-size: 20px; position: fixed; height: 200px; width: 200px; background-color: gray; border: 4px black solid;"></div>
 	<div id="points"></div>
 	<div id="newsBlank" style="position: fixed; overflow: hidden; width: 100dvw; z-index: 1; right; top: 0; left: 0;">
 		<div id="news" style="white-space: nowrap; text-align: center; top: 0; left: 0;"></div>
 	</div>
 	<script>
-		let gameStuff = {offlineTime: new Decimal(0), whatTimeIsIt: Date.now(), currentSaveFile: 0, points: new Decimal(0), prestigePoints: new Decimal(0), anotherPoints: new Decimal(0),backgroundValue: new Decimal(0),tab:0, upgrades: {}, "A|5": 0, "A|5:B": {xp: new Decimal(0), level: new Decimal(1)}, "A|5:C": new Decimal(0), id: "xxxolegxxx.github.io/tree-roblox-idle-game"}
+		let gameStuff = {offlineTime: new Decimal(0), whatTimeIsIt: Date.now(), currentSaveFile: 0, points: new Decimal(0), prestigePoints: new Decimal(0), anotherPoints: new Decimal(0),prestigeAchieved: [false],tab:0, upgrades: {}, "A|5": 0, "A|5:B": {xp: new Decimal(0), level: new Decimal(1)}, "A|5:C": new Decimal(0), id: "xxxolegxxx.github.io/tree-roblox-idle-game"}
 		let backUp = gameStuff
 		let time = [new Decimal(Date.now()),new Decimal(0),new Decimal(0)]
-		let tabNames = ["","A|"]
 		
 		let youShouldSwitchTabsNOW = false
 		let pushToTheRight = [0,0]
 		const thatNumber = 937/32
 		let upg = [
-			["1",0,0,[]],
-			["2",0,thatNumber*7,["1"]],
-			["3",0,thatNumber*14,["2"]],
-			["4",0,thatNumber*21,["3"]],
-			["4.1",thatNumber*-10,thatNumber*21,["4"]],
-			["4.2",thatNumber*10,thatNumber*21,["4"]],
-			["5",0,thatNumber*28,["4"]],
-			["6",0,thatNumber*35,["5"]],
-			["7",0,thatNumber*42,["6"]],
-			["8",0,thatNumber*49,["7"]],
-			["9",0,thatNumber*56,["8"]],
-			["10",0,thatNumber*63,["9"]],
-			["11",thatNumber*-5,thatNumber*70,["10"]],
-			["P.1",thatNumber*5,thatNumber*70,[]],
-			["A|1",0,0,[]],
-			["A|2:A",thatNumber*-5,thatNumber*7,["A|1"]],
-			["A|2:B",thatNumber*5,thatNumber*7,["A|1"]],
-			["A|3:A",thatNumber*-5,thatNumber*14,["A|2:A"]],
-			["A|3:B",thatNumber*5,thatNumber*14,["A|2:B"]],
-			["A|4",0,thatNumber*21,["A|3:A","A|3:B"]],
-			["A|5:A",thatNumber*-10,thatNumber*28,["A|4"]],
-			["A|5:B",0,thatNumber*28,["A|4"]],
-			["A|5:C",thatNumber*10,thatNumber*28,["A|4"]],
-			["A|6:A",thatNumber*-10,thatNumber*35,["A|5:A"]],
-			["A|6:B",0,thatNumber*35,["A|5:B"]],
-			["A|6:C",thatNumber*10,thatNumber*35,["A|5:C"]],
-			["A|7:A",thatNumber*-10,thatNumber*42,["A|6:A"]],
-			["A|7:B",0,thatNumber*42,["A|6:B"]],
-			["A|7:C",thatNumber*10,thatNumber*42,["A|6:C"]],
-			["A|8:A",thatNumber*-10,thatNumber*49,["A|7:A"]],
-			["A|8:B",0,thatNumber*49,["A|7:B"]],
-			["A|8:C",thatNumber*10,thatNumber*49,["A|7:C"]],
-			["A|9",0,thatNumber*56,["A|8:A", "A|8:B", "A|8:C"]],
-			["A|10",0,thatNumber*63,["A|9"]],
+			["1",0,0,[],0],
+			["2",0,thatNumber*7,["1"],0],
+			["3",0,thatNumber*14,["2"],0],
+			["4",0,thatNumber*21,["3"],0],
+			["4.1",thatNumber*-10,thatNumber*21,["4"],0],
+			["4.2",thatNumber*10,thatNumber*21,["4"],0],
+			["5",0,thatNumber*28,["4"],0],
+			["6",0,thatNumber*35,["5"],0],
+			["7",0,thatNumber*42,["6"],0],
+			["8",0,thatNumber*49,["7"],0],
+			["9",0,thatNumber*56,["8"],0],
+			["10",0,thatNumber*63,["9"],0],
+			["11",thatNumber*-5,thatNumber*70,["10"],0],
+			["P.1",thatNumber*5,thatNumber*70,[],0],
+			["P.1.1",thatNumber*15,thatNumber*70,["P.1"],0],
+			["P.1.2",thatNumber*15,thatNumber*77,["P.1"],0],
+			["P.2",thatNumber*5,thatNumber*77,["P.1"],0],
+			["A|1",0,0,[],1],
+			["A|2:A",thatNumber*-5,thatNumber*7,["A|1"],1],
+			["A|2:B",thatNumber*5,thatNumber*7,["A|1"],1],
+			["A|3:A",thatNumber*-5,thatNumber*14,["A|2:A"],1],
+			["A|3:B",thatNumber*5,thatNumber*14,["A|2:B"],1],
+			["A|4",0,thatNumber*21,["A|3:A","A|3:B"],1],
+			["A|5:A",thatNumber*-10,thatNumber*28,["A|4"],1],
+			["A|5:B",0,thatNumber*28,["A|4"],1],
+			["A|5:C",thatNumber*10,thatNumber*28,["A|4"],1],
+			["A|6:A",thatNumber*-10,thatNumber*35,["A|5:A"],1],
+			["A|6:B",0,thatNumber*35,["A|5:B"],1],
+			["A|6:C",thatNumber*10,thatNumber*35,["A|5:C"],1],
+			["A|7:A",thatNumber*-10,thatNumber*42,["A|6:A"],1],
+			["A|7:B",0,thatNumber*42,["A|6:B"],1],
+			["A|7:C",thatNumber*10,thatNumber*42,["A|6:C"],1],
+			["A|8:A",thatNumber*-10,thatNumber*49,["A|7:A"],1],
+			["A|8:B",0,thatNumber*49,["A|7:B"],1],
+			["A|8:C",thatNumber*10,thatNumber*49,["A|7:C"],1],
+			["A|9",0,thatNumber*56,["A|8:A", "A|8:B", "A|8:C"],1],
+			["A|10",0,thatNumber*63,["A|9"],1],
 		]
 		let news = ["navi looking bum","The More The Merrier", "Can you believe it guys? Update! Just a week away!","... is it just me, or is it getting janky over here?", "Mmmmmmmmm... Antimatter Don-","i ran out of ideas", "Did You Know That... Animating background through animation causes way less lag than using background-position?",'eval("selectElement("this")"+".getBoundingClientRect()".repeat(999))']
 		selectElement("news").innerHTML = news[Math.floor(Math.random()*news.length)]
@@ -169,11 +174,8 @@
 						Object.assign(gameStuff, {[Object.keys(backUp)[i]]: backUp[Object.keys(backUp)[i]]})
 				}
 				gameStuff.offlineTime = gameStuff.offlineTime.add(Decimal.sub(Date.now(), gameStuff.whatTimeIsIt).div(1000))
-				for(let i=0;i<upg.length;i++){
-					pushToTheRight[0] = Math.min(pushToTheRight[0], selectElement("shitass"+upg[i][0]).getBoundingClientRect().left-thatNumber/8)
-				}
-				if(pushToTheRight[0]!=-pushToTheRight[1])
-					pushToTheRight[1] = -pushToTheRight[0]
+				shouldIAddElements()
+				updatePosition()
 			}
 		}
 		
@@ -195,8 +197,8 @@
 				alert("you didn't pick save file dummy")
 				return 0
 			}
-			if(confirm("A|re you sure you want to hard reset that save file?")){
-				if(confirm("A|re you REALLY sure about that?")){
+			if(confirm("Are you sure you want to hard reset that save file?")){
+				if(confirm("Are you REALLY sure about that?")){
 				localStorage.removeItem("xxxolegxxx.github.io/tree-roblox-idle-game savefile"+gameStuff.currentSaveFile)
 				gameStuff.currentSaveFile = 0
 				window.location.reload()
@@ -213,7 +215,6 @@
 			[addSolidTextShadow(thatNumber/16,"crimson"),addSolidTextShadow(thatNumber/8,"black"),addSolidTextShadow(thatNumber/32,"crimson"),addSolidTextShadow(thatNumber/16,"black"),addSolidTextShadow(thatNumber/16,"firebrick")],
 			[addSolidTextShadow(thatNumber/16,"yellow"),addSolidTextShadow(thatNumber/8,"black"),addSolidTextShadow(thatNumber/32,"yellow"),addSolidTextShadow(thatNumber/16,"black"),addSolidTextShadow(thatNumber/16,"goldenrod")]
 		]
-		
 		
 		function upgradeText(x){
 			return `<h1 id="shitass${x}"style="transform: translate3d(-50%, -50%, 0); pointer-events: none; text-align: center; height: ${thatNumber*1.6}px; width: ${thatNumber*(Math.max(x.length/2+0.5,1.5))}px; background-color: black; box-shadow: ${upgrades[x].shadowStyle[4]}, ${upgrades[x].shadowStyle[1]}; text-shadow: ${upgrades[x].shadowStyle[0]}, ${upgrades[x].shadowStyle[1]}; font-size:${thatNumber}px; position:absolute;padding: 0; margin: 0;">${x}</h1><h1 style="transform: translate3d(-50%, 30%, 0); pointer-events: none; text-shadow: ${upgrades[x].shadowStyle[2]}, ${upgrades[x].shadowStyle[3]}; font-size:${thatNumber/2}px; position:absolute;padding: 0; margin: 0;">[${gameStuff.upgrades[x]}${upgrades[x].limit()==Infinity?"":"/"+upgrades[x].limit()}]</h1><br><span style="pointer-events: none; text-shadow: ${upgrades[x].shadowStyle[0]}, ${upgrades[x].shadowStyle[1]}; font-size:${thatNumber}px;">${upgrades[x].title()}</h1><br><span style="text-shadow: ${upgrades[x].shadowStyle[2]}, ${upgrades[x].shadowStyle[3]}; display: block; margin-left: auto; margin-right: auto; width: ${thatNumber*9-thatNumber*1.25}px; font-size:${thatNumber/2}px;">${upgrades[x].desc()}${upgrades[x].effectText()?"<br>"+upgrades[x].effectText():""}${gameStuff.upgrades[x].gte(upgrades[x].limit())?"</span>":upgrades[x].costText()?"<br>"+upgrades[x].costText():""}`
@@ -424,19 +425,64 @@
 				unlocked(){return gameStuff.upgrades["10"].neq(0)},
 			},
 			"P.1":{
-				title(){return "Omega Power!"},
-				desc(){return "x5.2 point gain, x2.5 another point gain and unlocks prestiging for this world"},
+				title(){return "???"},
+				desc(){return "???"},
 				baseEffect(){return 0},
 				effect(){return 0},
 				effectText(){return false},
 				limit(){return new Decimal(1)},
 				costType(){return ["cost"]},
 				currencyRequired(){return ["prestigePoints"]},
-				cost(){return [new Decimal(100000).div(getDiscounts()[0])]},
+				cost(){return [new Decimal(1)]},
 				costText(){return `Cost: ${this.cost()[0].toFixed(2)} prestige points`},
 				color: "goldenrod",
 				shadowStyle: shadowOptimization[2],
-				unlocked(){return gameStuff.upgrades["10"].neq(0)},
+				unlocked(){return gameStuff.upgrades["10"].neq(0) || gameStuff.prestigeAchieved[0]},
+			},
+			"P.1.1":{
+				title(){return "???"},
+				desc(){return "???"},
+				baseEffect(){return 0},
+				effect(){return 0},
+				effectText(){return false},
+				limit(){return new Decimal(1)},
+				costType(){return ["cost"]},
+				currencyRequired(){return ["prestigePoints"]},
+				cost(){return [new Decimal(100000)]},
+				costText(){return `Cost: ${this.cost()[0].toFixed(2)} prestige points`},
+				color: "goldenrod",
+				shadowStyle: shadowOptimization[2],
+				unlocked(){return gameStuff.upgrades["P.1"].neq(0)},
+			},
+			"P.1.2":{
+				title(){return "???"},
+				desc(){return "???"},
+				baseEffect(){return 0},
+				effect(){return 0},
+				effectText(){return false},
+				limit(){return new Decimal(1)},
+				costType(){return ["cost"]},
+				currencyRequired(){return ["prestigePoints"]},
+				cost(){return [new Decimal(100000)]},
+				costText(){return `Cost: ${this.cost()[0].toFixed(2)} prestige points`},
+				color: "goldenrod",
+				shadowStyle: shadowOptimization[2],
+				unlocked(){return gameStuff.upgrades["P.1"].neq(0)},
+			},
+			"P.2":{
+				title(){return "???"},
+				desc(){return "???"},
+				baseEffect(){return 0},
+				effect(){return 0},
+				effectText(){return false},
+				limit(){return new Decimal(1)},
+				costType(){return ["cost"]},
+				currencyRequired(){return ["prestigePoints"]},
+				cost(){return [new Decimal(100000)]},
+				costText(){return `Cost: ${this.cost()[0].toFixed(2)} prestige points`},
+				color: "goldenrod",
+				shadowStyle: shadowOptimization[2],
+				unlocked(){return gameStuff.upgrades["P.1"].neq(0)},
 			},
 			"A|1":{
 				title(){return '"Multiplayer" Thematics Ensues'},
@@ -773,18 +819,8 @@
 				}
 				gameStuff.upgrades[x]=gameStuff.upgrades[x].add(1)
 			}
-			let offset = [pushToTheRight[1],thatNumber*3+(gameStuff.upgrades["7"].gte(1)?thatNumber*3:0)]
-			for(let i=0;i<upg.length;i++){
-				if(!selectElement(upg[i][0]))
-					continue
-				for(let v=0;v<upg[i][3].length;v++){
-					if(selectElement(upg[i][3][v])){
-						drawLine("line "+upg[i][0]+" connected with "+upg[i][3][v]+" but with different color",getCenterPosition(upg[i][0]).x,getCenterPosition(upg[i][0]).y,getCenterPosition(upg[i][3][v]).x,getCenterPosition(upg[i][3][v]).y,8,"black")
-						drawLine("line "+upg[i][0]+" connected with "+upg[i][3][v],getCenterPosition(upg[i][0]).x,getCenterPosition(upg[i][0]).y,getCenterPosition(upg[i][3][v]).x,getCenterPosition(upg[i][3][v]).y,4,upgrades[upg[i][0]].color)
-					}
-				}
-				centerElement(upg[i][0],upg[i][1]+offset[0],-window.innerHeight/2+thatNumber*4+upg[i][2]+thatNumber*2+offset[1])
-			}
+			let offset = [pushToTheRight[1],thatNumber*3+(gameStuff.upgrades["7"].gte(1) || gameStuff.prestigeAchieved[0]?thatNumber*3:0)]
+			updatePosition()
 			for(let i=0;i<upg.length;i++){
 				pushToTheRight[0] = Math.min(pushToTheRight[0], selectElement("shitass"+upg[i][0]).getBoundingClientRect().left-thatNumber/8)
 			}
@@ -803,10 +839,13 @@
 			return document.getElementById(x)
 		}
 		
-		function createElement(id){
+		function createElement(id, target=undefined){
 			element = document.createElement("div");
 			element.id = id
-			document.body.appendChild(element)
+			if(!target)
+				document.body.appendChild(element)
+			else
+				selectElement(target).appendChild(element)
 		}
 		
 		function getCenterPosition(id){
@@ -846,25 +885,45 @@
 				Object.assign(gameStuff.upgrades, {[Object.keys(upgrades)[i]]: new Decimal(0)})
 		}
 		
-		function shouldIAddElements(){
-			let offset = [pushToTheRight[1],thatNumber*3+(gameStuff.upgrades["7"].gte(1)?thatNumber*3:0)]
+		function updatePosition(){
+			let offset = [pushToTheRight[1],thatNumber*3+(gameStuff.upgrades["7"].gte(1) || gameStuff.prestigeAchieved[0]?thatNumber*3:0)]
 			for(let i=0;i<upg.length;i++){
-				if(gameStuff.tab==0 && !Number(upg[i][0]) && !upg[i][0].includes("P.")){
-					if(selectElement(upg[i][0])){
-						selectElement(upg[i][0]).remove()
-						for(let v=0;v<upg[i][3].length;v++){
-							selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]).remove()
-							selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]+" but with different color").remove()
-						}
-					}
+				if(!selectElement(upg[i][0]))
 					continue
+				centerElement(upg[i][0],upg[i][1]+offset[0],-window.innerHeight/2+thatNumber*4+upg[i][2]+thatNumber*2+offset[1])
+				for(let v=0;v<upg[i][3].length;v++){
+					if(selectElement(upg[i][3][v])){
+						drawLine("line "+upg[i][0]+" connected with "+upg[i][3][v]+" but with different color",getCenterPosition(upg[i][0]).x,getCenterPosition(upg[i][0]).y,getCenterPosition(upg[i][3][v]).x,getCenterPosition(upg[i][3][v]).y,8,"black")
+						drawLine("line "+upg[i][0]+" connected with "+upg[i][3][v],getCenterPosition(upg[i][0]).x,getCenterPosition(upg[i][0]).y,getCenterPosition(upg[i][3][v]).x,getCenterPosition(upg[i][3][v]).y,4,upgrades[upg[i][0]].color)
+					}
 				}
-				if(!upg[i][0].includes(tabNames[gameStuff.tab])){
+			}
+		}
+		
+		function forceUpdatePosition(){
+			for(let i=0;i<upg.length;i++){
+				if(selectElement(upg[i][0]))
+					selectElement(upg[i][0]).remove()
+				for(let v=0;v<upg[i][3].length;v++){
+					if(selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]))
+						selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]).remove()
+					if(selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]+" but with different color"))
+						selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]+" but with different color").remove()
+				}
+			}
+		}
+		
+		function shouldIAddElements(){
+			let offset = [pushToTheRight[1],thatNumber*3+(gameStuff.upgrades["7"].gte(1) || gameStuff.prestigeAchieved[0]?thatNumber*3:0)]
+			for(let i=0;i<upg.length;i++){
+				if(upg[i][4]!=gameStuff.tab){
 					if(selectElement(upg[i][0])){
 						selectElement(upg[i][0]).remove()
 						for(let v=0;v<upg[i][3].length;v++){
-							selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]).remove()
-							selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]+" but with different color").remove()
+							if(selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]))
+								selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]).remove()
+							if(selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]+" but with different color"))
+								selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]+" but with different color").remove()
 						}
 					}
 					continue
@@ -891,7 +950,7 @@
 					}
 				}
 			}
-			if(gameStuff.upgrades["7"].neq(0) || gameStuff.upgrades["10"].neq(0)){
+			if(gameStuff.upgrades["7"].neq(0) || gameStuff.upgrades["10"].neq(0) || gameStuff.prestigeAchieved[0]){
 				if(!selectElement("tab0")){
 					createElement("tab0")
 					selectElement("tab0").style.height =  `${thatNumber*2}px`
@@ -923,7 +982,7 @@
 				if(selectElement("tab1"))
 					selectElement("tab1").remove()
 			}
-			if(gameStuff.upgrades["10"].neq(0)){
+			if(gameStuff.upgrades["10"].neq(0) || gameStuff.prestigeAchieved[0]){
 				if(!selectElement("prestige0")){
 					createElement("prestige0")
 					selectElement("prestige0").style.height =  `${thatNumber/2}px`
@@ -934,7 +993,7 @@
 					selectElement("prestige0").style["box-shadow"] = `inset 0px 0px ${thatNumber/2}px black`
 					selectElement("prestige0").style["z-index"] = -1
 					selectElement("prestige0").innerHTML = `<span style="pointer-events: none; text-shadow: ${addSolidTextShadow(thatNumber/16,"black")}; color:red;position: absolute; width: ${thatNumber*14}; transform: translate3d(-50%, -${thatNumber/2}%,0); font-size:${thatNumber/2}px;">+${prestigePointGains()[0]}</span>`
-					selectElement("prestige0").addEventListener("click", function() {console.log("btich")})
+					selectElement("prestige0").addEventListener("click", function() {prestige(0)})
 				}
 				centerElement("prestige0", -thatNumber*6, -window.innerHeight/2+thatNumber*7.375)
 			}
@@ -945,22 +1004,30 @@
 		}
 		
 		function prestigePointGains(){
-			return [gameStuff.points.div(1000000).pow(0.5).floor()]
+			return [gameStuff.points.max(1).div(100000).log10().floor().max(0)]
+		}
+		
+		function prestige(x){
+			if(confirm(`This will reset your progress in ${["Points"][x]} world only, keeping the progress elsewhere for ${prestigePointGains()[x]} ${["prestige points"][x]}\n\nWould you like to reset it?`)){
+				switch(x){
+					case 0:
+						let list = ["1","2","3","4","4.1","4.2","5","6","7","8","9","10","11"]
+						gameStuff.prestigePoints = gameStuff.prestigePoints.add(prestigePointGains()[0])
+						for(let i=0;i<list.length;i++){
+							gameStuff.upgrades[list[i]] = new Decimal(0)
+						}
+						gameStuff.points = new Decimal(0)
+						gameStuff.prestigeAchieved[0] = true
+						updatePosition()
+						break;
+				}
+			}
 		}
 
 		window.addEventListener("resize", function(){
-			let offset = [pushToTheRight[1],thatNumber*3+(gameStuff.upgrades["7"].gte(1)?thatNumber*3:0)]
-			for(let i=0;i<upg.length;i++){
-				if(!selectElement(upg[i][0]))
-					continue
-				centerElement(upg[i][0],upg[i][1]+offset[0],-window.innerHeight/2+thatNumber*4+upg[i][2]+thatNumber*2+offset[1])
-				for(let v=0;v<upg[i][3].length;v++){
-					if(selectElement(upg[i][3][v])){
-						drawLine("line "+upg[i][0]+" connected with "+upg[i][3][v]+" but with different color",getCenterPosition(upg[i][0]).x,getCenterPosition(upg[i][0]).y,getCenterPosition(upg[i][3][v]).x,getCenterPosition(upg[i][3][v]).y,8,"black")
-						drawLine("line "+upg[i][0]+" connected with "+upg[i][3][v],getCenterPosition(upg[i][0]).x,getCenterPosition(upg[i][0]).y,getCenterPosition(upg[i][3][v]).x,getCenterPosition(upg[i][3][v]).y,4,upgrades[upg[i][0]].color)
-					}
-				}
-			}
+			let offset = [pushToTheRight[1],thatNumber*3+(gameStuff.upgrades["7"].gte(1) || gameStuff.prestigeAchieved[0]?thatNumber*3:0)]
+			updatePosition()
+			selectElement("pointsList").style.left = window.innerWidth-thatNumber-200
 			centerElement("points",scrollX,-window.innerHeight/2+thatNumber+40)
 			if(selectElement("tab0"))
 			centerElement("tab0", -thatNumber*6+scrollX, -window.innerHeight/2+thatNumber*6)
@@ -969,18 +1036,9 @@
 		})
 
 		window.addEventListener("scroll", function(){
-			let offset = [pushToTheRight[1],thatNumber*3+(gameStuff.upgrades["7"].gte(1)?thatNumber*3:0)]
-			for(let i=0;i<upg.length;i++){
-				if(!selectElement(upg[i][0]))
-					continue
-				centerElement(upg[i][0],upg[i][1]+offset[0],-window.innerHeight/2+thatNumber*4+upg[i][2]+thatNumber*2+offset[1])
-				for(let v=0;v<upg[i][3].length;v++){
-					if(selectElement(upg[i][3][v])){
-						drawLine("line "+upg[i][0]+" connected with "+upg[i][3][v]+" but with different color",getCenterPosition(upg[i][0]).x,getCenterPosition(upg[i][0]).y,getCenterPosition(upg[i][3][v]).x,getCenterPosition(upg[i][3][v]).y,8,"black")
-						drawLine("line "+upg[i][0]+" connected with "+upg[i][3][v],getCenterPosition(upg[i][0]).x,getCenterPosition(upg[i][0]).y,getCenterPosition(upg[i][3][v]).x,getCenterPosition(upg[i][3][v]).y,4,upgrades[upg[i][0]].color)
-					}
-				}
-			}
+			let offset = [pushToTheRight[1],thatNumber*3+(gameStuff.upgrades["7"].gte(1) || gameStuff.prestigeAchieved[0]?thatNumber*3:0)]
+			updatePosition()
+			selectElement("pointsList").style.left = window.innerWidth-thatNumber-200
 			centerElement("points",scrollX,-window.innerHeight/2+thatNumber+40)
 			if(selectElement("tab0"))
 			centerElement("tab0", -thatNumber*6+scrollX, -window.innerHeight/2+thatNumber*6)
@@ -1052,7 +1110,6 @@
 				selectElement("tab"+gameStuff.tab).click()
 				youShouldSwitchTabsNOW = false
 			}
-			gameStuff.backgroundValue = gameStuff.backgroundValue.add(time[2].mul(69)).mod(69)
 			gameStuff.points = gameStuff.points.add(getPointGens()[0].mul(time[2]))
 			gameStuff.anotherPoints = gameStuff.anotherPoints.add(getPointGens()[1].mul(time[2]))
 			gameStuff["A|5:B"].xp = selectElement('pause').innerHTML=='PAUSE'?gameStuff.upgrades["A|5:B"].neq(0)?gameStuff["A|5:B"].xp.add(new Decimal(1).mul(gameStuff.upgrades["A|6:B"].neq(0)?gameStuff["A|5:B"].level:1).mul(time[2])):gameStuff["A|5:B"].xp:gameStuff["A|5:B"].xp
@@ -1063,6 +1120,10 @@
 			gameStuff["A|5:C"] = gameStuff["A|5:C"].sub(Decimal.mul(gameStuff.upgrades["A|6:C"].neq(0)?15:25, time[2]).mul(gameStuff.upgrades["A|8:C"].neq(0)&&gameStuff["A|5:C"].gt(2250)?667.5/15:1)).max(0)
 			gameStuff.whatTimeIsIt = Date.now()
 			centerElement("points",scrollX,-window.innerHeight/2+thatNumber+40)
+			let pointsText = `Points: ${gameStuff.points.toFixed(2)}`
+			if(gameStuff.upgrades["7"].neq(0) || gameStuff.upgrades["10"].neq(0) || gameStuff.prestigeAchieved[0]) pointsText += `<br>Another points: ${gameStuff.anotherPoints.toFixed(2)}`
+			if(gameStuff.prestigeAchieved[0]) pointsText += `<br>Prestige points: ${gameStuff.prestigePoints.toFixed(2)}`
+			selectElement("pointsList").innerHTML = `${pointsText}`
 			selectElement("points").innerHTML=`<br><br><br><br><h1>You have ${[gameStuff.points,gameStuff.anotherPoints][gameStuff.tab].toFixed(2)} ${["points","another points"][gameStuff.tab]}<br>(${getPointGens()[gameStuff.tab].toFixed(2)}/sec)${gameStuff.offlineTime.gte(0.1)?" "+gameStuff.offlineTime.round()+" offline seconds left":""}</h1>`
 			selectElement("points").style.width = window.innerWidth-20+"px"
 			centerElement("news",newsIncremental,-window.innerHeight/2+thatNumber)
@@ -1102,6 +1163,9 @@
 			selectElement("toggleOptions").style.left = thatNumber
 			selectElement("saveText").style.top = thatNumber*3.25
 			selectElement("saveText").style.left = thatNumber
+			selectElement("pointsList").style.top = thatNumber*4
+			selectElement("pointsList").style.left = window.innerWidth-thatNumber-200
 		let bozo = setInterval(runThisShit, 1000/60)
 	</script>
 </body>
+</html>
