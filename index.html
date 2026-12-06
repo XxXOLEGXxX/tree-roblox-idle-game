@@ -37,10 +37,10 @@
 	<script src="break_eternity.js"></script>
 </head>
 <body>
-	<div id="holdBackground" style="position: fixed; height: 100dvh; width: 100dvw; overflow: hidden; z-index: -3; top: 0; left: 0;">
-		<div id="background" style="top: 0; left: 0; height: 100dvh; width: 100dvw; background-image:url('background.png'); animation-composition: add; animation: bounceAndChange 2.811s linear infinite, ass 2.811s ease infinite;"></div>
+	<div id="holdBackground" style="position: fixed; height: 100%; width: 100%; overflow: hidden; z-index: -3; top: 0; left: 0;">
+		<div id="background" style="top: 0; left: 0; height: 100%; width: 100%; background-image:url('background.png'); animation-composition: add; animation: bounceAndChange 2.811s linear infinite, ass 2.811s ease infinite;"></div>
 	</div>
-	<svg id="svg" style="top: 0; left: 0; height: 100dvh; width: 100dvw; position: fixed; pointer-events: none; z-index: -2;" viewBox="0 0 100% 100%"></svg>
+	<svg id="svg" style="top: 0; left: 0; height: 100%; width: 100%; position: fixed; pointer-events: none; z-index: -2;" viewBox="0 0 100% 100%"></svg>
 	<button id="saveFile1" onclick="save(1); selectElement('saveText').innerHTML = 'Current Save File: #1';" style="position: fixed; z-index:1; font-size: 20px; background-color: gray; border: 4px black solid;">Save File #1</button>
 	<button id="saveFile2" onclick="save(2); selectElement('saveText').innerHTML = 'Current Save File: #2';" style="position: fixed; z-index:1; font-size: 20px; background-color: gray; border: 4px black solid;">Save File #2</button>
 	<button id="saveFile3" onclick="save(3); selectElement('saveText').innerHTML = 'Current Save File: #3';" style="position: fixed; z-index:1; font-size: 20px; background-color: gray; border: 4px black solid;">Save File #3</button>
@@ -52,7 +52,7 @@
 	<div id="saveText" style="position: fixed;">Pick a Save File first</div>
 	<div id="pointsList" style="text-align: left; font-size: 20px; position: fixed; height: 200px; width: 200px; background-color: gray; border: 4px black solid;"></div>
 	<div id="points"></div>
-	<div id="newsBlank" style="position: fixed; overflow: hidden; width: 100dvw; z-index: 1; right; top: 0; left: 0;">
+	<div id="newsBlank" style="position: fixed; overflow: hidden; width: 100%; z-index: 1; right; top: 0; left: 0;">
 		<div id="news" style="white-space: nowrap; text-align: center; top: 0; left: 0;"></div>
 	</div>
 	<script>
