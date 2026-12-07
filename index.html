@@ -6,7 +6,6 @@
 	
 	* {
 		font-family: serif;
-		-webkit-text-size-adjust:0 !important
 	}
 	div,button {
 		margin: 0;
@@ -42,27 +41,28 @@
 		<div id="background" style="top: 0; left: 0; height: 100%; width: 100%; background-image:url('background.png'); animation-composition: add; animation: bounceAndChange 2.811s linear infinite, ass 2.811s ease infinite;"></div>
 	</div>
 	<svg id="svg" style="top: 0; left: 0; height: 100%; width: 100%; position: fixed; pointer-events: none; z-index: -2;" viewBox="0 0 100% 100%"></svg>
-	<button id="saveFile1" onclick="save(1); selectElement('saveText').innerHTML = 'Current Save File: #1';" style="position: fixed; z-index:1; font-size: 20px; background-color: gray; border: 4px black solid;">Save File #1</button>
-	<button id="saveFile2" onclick="save(2); selectElement('saveText').innerHTML = 'Current Save File: #2';" style="position: fixed; z-index:1; font-size: 20px; background-color: gray; border: 4px black solid;">Save File #2</button>
-	<button id="saveFile3" onclick="save(3); selectElement('saveText').innerHTML = 'Current Save File: #3';" style="position: fixed; z-index:1; font-size: 20px; background-color: gray; border: 4px black solid;">Save File #3</button>
-	<button id="export" onclick="exportus()" style="position: fixed; font-size: 20px; background-color: gray; border: 4px black solid;">Export</button>
-	<button id="import" onclick="importus()" style="position: fixed; font-size: 20px; background-color: gray; border: 4px black solid;">Import</button>
-	<button id="hardReset" onclick="hardReset();" style="position: fixed; font-size: 20px; background-color: gray; border: 4px black solid;">HARD RESET</button>
-	<button id="toggleOptions" onclick="toggleOptions()" style="z-index: 1; position: fixed; transform:rotate(180deg);font-size: 20px; background-color: gray; border: 4px black solid;">v</button>
-	<button id="pause" onclick="position: fixed; selectElement('pause').innerHTML = selectElement('pause').innerHTML=='PAUSE'?'START':'PAUSE';" style="top:800;left:50;position:fixed;height:100px;width:100px;">PAUSE</button>
-	<div id="saveText" style="position: fixed;">Pick a Save File first</div>
-	<div id="pointsList" style="text-align: left; font-size: 20px; position: fixed; height: 200px; width: 200px; background-color: gray; border: 4px black solid;"></div>
-	<div id="points"></div>
 	<div id="newsBlank" style="position: fixed; overflow: hidden; width: 100%; z-index: 1; right; top: 0; left: 0;">
 		<div id="news" style="white-space: nowrap; text-align: center; top: 0; left: 0;"></div>
 	</div>
+	<div id="tabList0" style="display:flex; position:fixed;"></div>
+	<div id="points" style="position: fixed; width: 100%; text-align: center; top: 0; left: 0;color:white; z-index:1"></div>
+	<button id="saveFile1" onclick="save(1); selectElement('saveText').innerHTML = 'Current Save File: #1';" style="position: fixed; z-index:1; font-size: 20px; background-color: gray; border: 4px black solid; border-top: 0;">Save File #1</button>
+	<button id="saveFile2" onclick="save(2); selectElement('saveText').innerHTML = 'Current Save File: #2';" style="position: fixed; z-index:1; font-size: 20px; background-color: gray; border: 4px black solid;">Save File #2</button>
+	<button id="saveFile3" onclick="save(3); selectElement('saveText').innerHTML = 'Current Save File: #3';" style="position: fixed; z-index:1; font-size: 20px; background-color: gray; border: 4px black solid;">Save File #3</button>
+	<button id="export" onclick="exportus()" style="position: fixed;  z-index:1;font-size: 20px; background-color: gray; border: 4px black solid; border-top: 0;">Export</button>
+	<button id="import" onclick="importus()" style="position: fixed;  z-index:1;font-size: 20px; background-color: gray; border: 4px black solid;">Import</button>
+	<button id="hardReset" onclick="hardReset();" style="position: fixed;  z-index:1;font-size: 20px; background-color: gray; border: 4px black solid;">HARD RESET</button>
+	<button id="toggleOptions" onclick="toggleOptions()" style="z-index: 1; position: fixed; transform:rotate(180deg);font-size: 20px; background-color: gray; border: 4px black solid; border-bottom: 0;">v</button>
+	<button id="toggleList" onclick="toggleList()" style="z-index: 1; width: 208px; position: fixed; transform:rotate(180deg);font-size: 20px; background-color: gray; border: 4px black solid; border-bottom: 0;">v</button>
+	<div id="saveText" style="position: fixed; z-index: 1; text-align:center; font-size:20px;">Pick a Save File first</div>
+	<div id="pointsList" style="text-align: left; z-index: 1; font-size: 20px; position: fixed; height: 200px; width: 200px; background-color: gray; border: 4px black solid; border-top: 0;"></div>
 	<script>
 		let gameStuff = {offlineTime: new Decimal(0), whatTimeIsIt: Date.now(), currentSaveFile: 0, points: new Decimal(0), prestigePoints: new Decimal(0), anotherPoints: new Decimal(0),prestigeAchieved: [false],tab:0, upgrades: {}, "A|5": 0, "A|5:B": {xp: new Decimal(0), level: new Decimal(1)}, "A|5:C": new Decimal(0), id: "xxxolegxxx.github.io/tree-roblox-idle-game"}
 		let backUp = gameStuff
-		let time = [new Decimal(Date.now()),new Decimal(0),new Decimal(0)]
+		let time = [new Decimal(Date.now()),new Decimal(0)]
 		
 		let youShouldSwitchTabsNOW = false
-		let pushToTheRight = [0,0]
+		let smoothTreeOffset = [0,0]
 		const thatNumber = 937/32
 		let upg = [
 			["1",0,0,[],0],
@@ -120,9 +120,28 @@
 					selectElement(buttonList[i]).style["pointer-events"] = "auto"
 				}
 			}
-			selectElement("toggleOptions").style.top = Math.max(window.scrollY, thatNumber*3)+thatNumber*(selectElement('toggleOptions').style.transform==""?1:7)-(selectElement('toggleOptions').style.transform==""?0:16)
+			selectElement("toggleOptions").style.top = selectElement('toggleOptions').style.transform==""?thatNumber*2+8:thatNumber*8-8
+			selectElement("toggleOptions").style["border-bottom"] = selectElement('toggleOptions').style.transform==""?"4px black solid":"0"
+			selectElement("toggleOptions").style["border-top"] = selectElement('toggleOptions').style.transform==""?"0":"4px black solid"
+			selectElement("saveText").style.top = selectElement('toggleOptions').style.transform==""?thatNumber*3+24:thatNumber*9+8
+			selectElement("saveText").style.color = selectElement('toggleOptions').style.transform==""?"white":"black"
+			selectElement("saveText").style["text-shadow"] = selectElement('toggleOptions').style.transform==""?addSolidTextShadow(thatNumber/8,"black"):""
 		}
-		
+				
+		function toggleList(){
+			selectElement('toggleList').style.transform = selectElement('toggleList').style.transform==""?"rotate(180deg)":""
+			if(selectElement('toggleList').style.transform==""){
+				selectElement("pointsList").style.opacity = 0
+				selectElement("pointsList").style["pointer-events"] = "none"
+			}
+			else {
+				selectElement("pointsList").style.opacity = 1
+				selectElement("pointsList").style["pointer-events"] = "auto"
+			}
+			selectElement("toggleList").style.top = selectElement('toggleList').style.transform==""?thatNumber*2+8:thatNumber*2.5+200-4
+			selectElement("toggleList").style["border-bottom"] = selectElement('toggleList').style.transform==""?"4px black solid":"0"
+			selectElement("toggleList").style["border-top"] = selectElement('toggleList').style.transform==""?"0":"4px black solid"
+		}
 		
 		for(let i=1;i<4;i++){
 			if(localStorage.getItem("xxxolegxxx.github.io/tree-roblox-idle-game savefile"+i)) {
@@ -255,7 +274,7 @@
 				costType(){return ["cost"]},
 				currencyRequired(){return ["points"]},
 				cost(){return [new Decimal(3).div(getDiscounts()[0])]},
-				costText(){return `Cost: ${this.cost()[0].toFixed(2)} points`},
+				costText(){return `Cost: ${this.cost()[0].toFixedNotation(2)} points`},
 				color: "darkred",
 				shadowStyle: shadowOptimization[0],
 				unlocked(){return gameStuff.upgrades["1"].neq(0)},
@@ -270,7 +289,7 @@
 				costType(){return ["req"]},
 				currencyRequired(){return ["points"]},
 				cost(){return [new Decimal(10).div(getDiscounts()[0])]},
-				costText(){return `Requirement: ${this.cost()[0].toFixed(2)} points`},
+				costText(){return `Requirement: ${this.cost()[0].toFixedNotation(2)} points`},
 				color: "darkred",
 				shadowStyle: shadowOptimization[0],
 				unlocked(){return gameStuff.upgrades["2"].neq(0)},
@@ -280,12 +299,12 @@
 				desc(){return "Divides your point gain by /0.937 points/sec per purchase"},
 				baseEffect(){return new Decimal(0.937)},
 				effect(){return this.baseEffect().pow(gameStuff.upgrades["4"])},
-				effectText(){return `Effect: /${this.effect().toFixed(2)} point gain`},
+				effectText(){return `Effect: /${this.effect().toFixedNotation(2)} point gain`},
 				limit(){return new Decimal(3)},
 				costType(){return ["cost"]},
 				currencyRequired(){return ["points"]},
 				cost(){return [[new Decimal(9),new Decimal(27),new Decimal(189)][gameStuff.upgrades["4"]].div(getDiscounts()[0])]},
-				costText(){return `Cost: ${this.cost()[0].toFixed(2)} points`},
+				costText(){return `Cost: ${this.cost()[0].toFixedNotation(2)} points`},
 				color: "darkred",
 				shadowStyle: shadowOptimization[0],
 				unlocked(){return gameStuff.upgrades["3"].neq(0)},
@@ -300,7 +319,7 @@
 				costType(){return ["cost"]},
 				currencyRequired(){return ["points"]},
 				cost(){return [new Decimal(20.20).div(getDiscounts()[0])]},
-				costText(){return `Cost: ${this.cost()[0].toFixed(2)} points`},
+				costText(){return `Cost: ${this.cost()[0].toFixedNotation(2)} points`},
 				color: "darkred",
 				shadowStyle: shadowOptimization[0],
 				unlocked(){return gameStuff.upgrades["4"].neq(0)},
@@ -315,7 +334,7 @@
 				costType(){return ["req"]},
 				currencyRequired(){return ["points"]},
 				cost(){return [new Decimal(103).div(getDiscounts()[0])]},
-				costText(){return `Requirement: ${this.cost()[0].toFixed(2)} points`},
+				costText(){return `Requirement: ${this.cost()[0].toFixedNotation(2)} points`},
 				color: "darkred",
 				shadowStyle: shadowOptimization[0],
 				unlocked(){return gameStuff.upgrades["4"].gte(2)},
@@ -325,12 +344,12 @@
 				desc(){return `Divides your point gain by /${this.baseEffect()} for every unique upgrades bought`},
 				baseEffect(){return new Decimal(gameStuff.upgrades["8"].gte(1)?0.9:0.937)},
 				effect(){return this.baseEffect().pow(totalUpgrades())},
-				effectText(){return `Effect: /${this.effect().toFixed(2)} point gain`},
+				effectText(){return `Effect: /${this.effect().toFixedNotation(2)} point gain`},
 				limit(){return new Decimal(1)},
 				costType(){return ["cost"]},
 				currencyRequired(){return ["points"]},
 				cost(){return [new Decimal(300).div(getDiscounts()[0])]},
-				costText(){return `Cost: ${this.cost()[0].toFixed(2)} points`},
+				costText(){return `Cost: ${this.cost()[0].toFixedNotation(2)} points`},
 				color: "darkred",
 				shadowStyle: shadowOptimization[0],
 				unlocked(){return gameStuff.upgrades["4"].gte(3)},
@@ -345,7 +364,7 @@
 				costType(){return ["cost"]},
 				currencyRequired(){return ["points"]},
 				cost(){return [new Decimal(520).div(getDiscounts()[0])]},
-				costText(){return `Cost: ${this.cost()[0].toFixed(2)} points`},
+				costText(){return `Cost: ${this.cost()[0].toFixedNotation(2)} points`},
 				color: "darkred",
 				shadowStyle: shadowOptimization[0],
 				unlocked(){return gameStuff.upgrades["5"].neq(0)},
@@ -360,7 +379,7 @@
 				costType(){return ["req"]},
 				currencyRequired(){return ["points"]},
 				cost(){return [new Decimal(937).div(getDiscounts()[0])]},
-				costText(){return `Requirement: ${this.cost()[0].toFixed(2)} points`},
+				costText(){return `Requirement: ${this.cost()[0].toFixedNotation(2)} points`},
 				color: "firebrick",
 				shadowStyle: shadowOptimization[1],
 				unlocked(){return gameStuff.upgrades["6"].neq(0)},
@@ -375,7 +394,7 @@
 				costType(){return ["cost"]},
 				currencyRequired(){return ["points"]},
 				cost(){return [new Decimal(3750).div(getDiscounts()[0])]},
-				costText(){return `Cost: ${this.cost()[0].toFixed(2)} points`},
+				costText(){return `Cost: ${this.cost()[0].toFixedNotation(2)} points`},
 				color: "darkred",
 				shadowStyle: shadowOptimization[0],
 				unlocked(){return gameStuff.upgrades["7"].neq(0)},
@@ -385,12 +404,12 @@
 				desc(){return "You gain more points based on magnitude of points at rate of +x0.1"},
 				baseEffect(){return new Decimal(0.1)},
 				effect(){return Decimal.add(1, gameStuff.points.layer!=0?this.baseEffect().mul(gameStuff.points.mag+1):gameStuff.points.gte(1)?this.baseEffect().mul(gameStuff.points.log(10).add(1).floor()):0)},
-				effectText(){return `Effect: x${this.effect().toFixed(2)} point gain`},
+				effectText(){return `Effect: x${this.effect().toFixedNotation(2)} point gain`},
 				limit(){return new Decimal(1)},
 				costType(){return ["cost"]},
 				currencyRequired(){return ["points"]},
 				cost(){return [new Decimal(10000).div(getDiscounts()[0])]},
-				costText(){return `Cost: ${this.cost()[0].toFixed(2)} points`},
+				costText(){return `Cost: ${this.cost()[0].toFixedNotation(2)} points`},
 				color: "darkred",
 				shadowStyle: shadowOptimization[0],
 				unlocked(){return gameStuff.upgrades["8"].neq(0)},
@@ -405,7 +424,7 @@
 				costType(){return ["cost"]},
 				currencyRequired(){return ["points"]},
 				cost(){return [new Decimal(100000).div(getDiscounts()[0])]},
-				costText(){return `Cost: ${this.cost()[0].toFixed(2)} points`},
+				costText(){return `Cost: ${this.cost()[0].toFixedNotation(2)} points`},
 				color: "darkred",
 				shadowStyle: shadowOptimization[0],
 				unlocked(){return gameStuff.upgrades["9"].neq(0)},
@@ -420,7 +439,7 @@
 				costType(){return ["cost"]},
 				currencyRequired(){return ["points"]},
 				cost(){return [new Decimal(100000).div(getDiscounts()[0])]},
-				costText(){return `Cost: ${this.cost()[0].toFixed(2)} points`},
+				costText(){return `Cost: ${this.cost()[0].toFixedNotation(2)} points`},
 				color: "darkred",
 				shadowStyle: shadowOptimization[0],
 				unlocked(){return gameStuff.upgrades["10"].neq(0)},
@@ -435,7 +454,7 @@
 				costType(){return ["cost"]},
 				currencyRequired(){return ["prestigePoints"]},
 				cost(){return [new Decimal(1)]},
-				costText(){return `Cost: ${this.cost()[0].toFixed(2)} prestige points`},
+				costText(){return `Cost: ${this.cost()[0].toFixedNotation(2)} prestige points`},
 				color: "goldenrod",
 				shadowStyle: shadowOptimization[2],
 				unlocked(){return gameStuff.upgrades["10"].neq(0) || gameStuff.prestigeAchieved[0]},
@@ -450,7 +469,7 @@
 				costType(){return ["cost"]},
 				currencyRequired(){return ["prestigePoints"]},
 				cost(){return [new Decimal(100000)]},
-				costText(){return `Cost: ${this.cost()[0].toFixed(2)} prestige points`},
+				costText(){return `Cost: ${this.cost()[0].toFixedNotation(2)} prestige points`},
 				color: "goldenrod",
 				shadowStyle: shadowOptimization[2],
 				unlocked(){return gameStuff.upgrades["P.1"].neq(0)},
@@ -465,7 +484,7 @@
 				costType(){return ["cost"]},
 				currencyRequired(){return ["prestigePoints"]},
 				cost(){return [new Decimal(100000)]},
-				costText(){return `Cost: ${this.cost()[0].toFixed(2)} prestige points`},
+				costText(){return `Cost: ${this.cost()[0].toFixedNotation(2)} prestige points`},
 				color: "goldenrod",
 				shadowStyle: shadowOptimization[2],
 				unlocked(){return gameStuff.upgrades["P.1"].neq(0)},
@@ -480,7 +499,7 @@
 				costType(){return ["cost"]},
 				currencyRequired(){return ["prestigePoints"]},
 				cost(){return [new Decimal(100000)]},
-				costText(){return `Cost: ${this.cost()[0].toFixed(2)} prestige points`},
+				costText(){return `Cost: ${this.cost()[0].toFixedNotation(2)} prestige points`},
 				color: "goldenrod",
 				shadowStyle: shadowOptimization[2],
 				unlocked(){return gameStuff.upgrades["P.1"].neq(0)},
@@ -535,7 +554,7 @@
 				desc(){return "Multiplies your point gain based on how much of another points you have"},
 				baseEffect(){return gameStuff.anotherPoints.add(1).log(10).add(1)},
 				effect(){return this.baseEffect().pow(gameStuff.upgrades["A|3:A"])},
-				effectText(){return `Effect: x${this.baseEffect().toFixed(2)} point gain`},
+				effectText(){return `Effect: x${this.baseEffect().toFixedNotation(2)} point gain`},
 				limit(){return new Decimal(1)},
 				costType(){return ["cost"]},
 				currencyRequired(){return ["anotherPoints"]},
@@ -580,12 +599,12 @@
 				desc(){return `Multiplies your point gain by x${this.baseEffect()}`},
 				baseEffect(){return new Decimal(gameStuff.upgrades["A|6:A"].neq(0)?1.2:1.15)},
 				effect(){return this.baseEffect().pow(gameStuff.upgrades["A|5:A"])},
-				effectText(){return `Effect: x${this.effect().toFixed(2)} point gain`}, 
+				effectText(){return `Effect: x${this.effect().toFixedNotation(2)} point gain`}, 
 				limit(){return new Decimal(Infinity)},
 				costType(){return ["cost"]},
 				currencyRequired(){return ["anotherPoints"]},
 				cost(){return [new Decimal(gameStuff.upgrades["A|5:B"].neq(0)&&gameStuff.upgrades["A|5:C"].neq(0)?2400000:gameStuff.upgrades["A|5:B"].neq(0)||gameStuff.upgrades["A|5:C"].neq(0)?24000:240).mul(Decimal.pow(1.5, gameStuff.upgrades["A|5:A"])).mul(gameStuff.upgrades["A|8:A"].neq(0)?0.48:1)]},
-				costText(){return `Cost: ${this.cost()[0].toFixed(2)} another points`},
+				costText(){return `Cost: ${this.cost()[0].toFixedNotation(2)} another points`},
 				color: "firebrick",
 				shadowStyle: shadowOptimization[1],
 				unlocked(){return gameStuff.upgrades["A|4"].neq(0)},
@@ -596,7 +615,7 @@
 				baseEffect(){return new Decimal(0.1)},
 				effect(){return this.baseEffect().mul(gameStuff["A|5:B"].level.sub(1)).add(1)},
 				xpRequirement(){return Decimal.mul(5, Decimal.pow(2, gameStuff["A|5:B"].level.sub(1)))},
-				effectText(){return `Current Level: ${gameStuff["A|5:B"].level} [x${this.effect().toFixed(2)}]<br>Required A5:B's: ${gameStuff["A|5:B"].xp.toFixed(2)}/${this.xpRequirement().toFixed(2)}`},
+				effectText(){return `Current Level: ${gameStuff["A|5:B"].level} [x${this.effect().toFixedNotation(2)}]<br>Required A5:B's: ${gameStuff["A|5:B"].xp.toFixedNotation(2)}/${this.xpRequirement().toFixedNotation(2)}`},
 				limit(){return new Decimal(1)},
 				costType(){return ["cost"]},
 				currencyRequired(){return ["anotherPoints"]},
@@ -611,7 +630,7 @@
 				desc(){return `Putting another points into bag increases point gain up to x${gameStuff.upgrades["A|7:C"].neq(0)?"10":"5"}, but loses ${gameStuff.upgrades["A|8:C"].neq(0)&&gameStuff["A|5:C"].gt(2250)?"667.5":gameStuff.upgrades["A|6:C"].neq(0)?"15":"25"}/sec`},
 				baseEffect(){return gameStuff["A|5:C"].div(250).add(1)},
 				effect(){return this.baseEffect().pow(gameStuff.upgrades["A|5:C"])},
-				effectText(){return `Capacity: [${gameStuff["A|5:C"].toFixed(2)}|${gameStuff.upgrades["A|7:C"].neq(0)?"2250":"1000"}] Effect: x${this.effect().toFixed(2)} point gain`},
+				effectText(){return `Capacity: [${gameStuff["A|5:C"].toFixedNotation(2)}|${gameStuff.upgrades["A|7:C"].neq(0)?"2250":"1000"}] Effect: x${this.effect().toFixedNotation(2)} point gain`},
 				limit(){return new Decimal(1)},
 				costType(){return ["req"]},
 				currencyRequired(){return ["anotherPoints"]},
@@ -671,7 +690,7 @@
 				desc(){return `"Path Buyable" affects point upgrades's price at reduced rate`},
 				baseEffect(){return upgrades["A|5:A"].effect().root(3)},
 				effect(){return this.baseEffect().pow(gameStuff.upgrades["A|7:A"])},
-				effectText(){return `Effect: /${this.baseEffect().toFixed(2)} point upgrades price`},
+				effectText(){return `Effect: /${this.baseEffect().toFixedNotation(2)} point upgrades price`},
 				limit(){return new Decimal(1)},
 				costType(){return ["cost"]},
 				currencyRequired(){return ["anotherPoints"]},
@@ -731,7 +750,7 @@
 				desc(){return `"Path Bar" levels increase [PLACEHOLDER] gain by +x0.01 each`},
 				baseEffect(){return new Decimal(0.01)},
 				effect(){return this.baseEffect().mul(gameStuff["A|5:B"].level).add(1)},
-				effectText(){return `Effect: x${this.effect().toFixed(2)} [PLACEHOLDER] gain`},
+				effectText(){return `Effect: x${this.effect().toFixedNotation(2)} [PLACEHOLDER] gain`},
 				limit(){return new Decimal(1)},
 				costType(){return ["cost"]},
 				currencyRequired(){return ["anotherPoints"]},
@@ -820,13 +839,7 @@
 				}
 				gameStuff.upgrades[x]=gameStuff.upgrades[x].add(1)
 			}
-			let offset = [pushToTheRight[1],thatNumber*3+(gameStuff.upgrades["7"].gte(1) || gameStuff.prestigeAchieved[0]?thatNumber*3:0)]
 			updatePosition()
-			for(let i=0;i<upg.length;i++){
-				pushToTheRight[0] = Math.min(pushToTheRight[0], selectElement("shitass"+upg[i][0]).getBoundingClientRect().left-thatNumber/8)
-			}
-			if(pushToTheRight[0]!=-pushToTheRight[1])
-				pushToTheRight[1] = -pushToTheRight[0]
 		}
 		
 		function elProgresso(x){
@@ -834,6 +847,8 @@
 				Object.assign(gameStuff.upgrades, {"1":new Decimal(1),"2":new Decimal(1),"3":new Decimal(1),"4":new Decimal(3),"4.1":new Decimal(1),"4.2":new Decimal(1),"5":new Decimal(1),"6":new Decimal(1),"7":new Decimal(1)})
 			if(x>=1)
 				Object.assign(gameStuff.upgrades, {"A|1":new Decimal(1),"A|2:A":new Decimal(1),"A|3:A":new Decimal(1),"A|2:B":new Decimal(1),"A|3:B":new Decimal(1),"A|4":new Decimal(1),"8":new Decimal(1)})
+			shouldIAddElements()
+			updatePosition()
 		}
 		
 		function selectElement(x){
@@ -887,11 +902,10 @@
 		}
 		
 		function updatePosition(){
-			let offset = [pushToTheRight[1],thatNumber*3+(gameStuff.upgrades["7"].gte(1) || gameStuff.prestigeAchieved[0]?thatNumber*3:0)]
 			for(let i=0;i<upg.length;i++){
 				if(!selectElement(upg[i][0]))
 					continue
-				centerElement(upg[i][0],upg[i][1]+offset[0],-window.innerHeight/2+thatNumber*4+upg[i][2]+thatNumber*2+offset[1])
+				centerElement(upg[i][0],upg[i][1]-Math.min(0, window.innerWidth/2-thatNumber*6+smoothTreeOffset[0]),upg[i][2]-Math.min(window.innerHeight/2-thatNumber*(selectElement("tab0")?16:12), smoothTreeOffset[1]/2))
 				for(let v=0;v<upg[i][3].length;v++){
 					if(selectElement(upg[i][3][v])){
 						drawLine("line "+upg[i][0]+" connected with "+upg[i][3][v]+" but with different color",getCenterPosition(upg[i][0]).x,getCenterPosition(upg[i][0]).y,getCenterPosition(upg[i][3][v]).x,getCenterPosition(upg[i][3][v]).y,8,"black")
@@ -899,23 +913,12 @@
 					}
 				}
 			}
-		}
-		
-		function forceUpdatePosition(){
-			for(let i=0;i<upg.length;i++){
-				if(selectElement(upg[i][0]))
-					selectElement(upg[i][0]).remove()
-				for(let v=0;v<upg[i][3].length;v++){
-					if(selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]))
-						selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]).remove()
-					if(selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]+" but with different color"))
-						selectElement("line "+upg[i][0]+" connected with "+upg[i][3][v]+" but with different color").remove()
-				}
-			}
+			selectElement("tabList0").style.left = "50%"
+			selectElement("tabList0").style.transform = "translate3d(-50%,0,0)"
+			selectElement("tabList0").style.top = thatNumber*9
 		}
 		
 		function shouldIAddElements(){
-			let offset = [pushToTheRight[1],thatNumber*3+(gameStuff.upgrades["7"].gte(1) || gameStuff.prestigeAchieved[0]?thatNumber*3:0)]
 			for(let i=0;i<upg.length;i++){
 				if(upg[i][4]!=gameStuff.tab){
 					if(selectElement(upg[i][0])){
@@ -938,8 +941,11 @@
 					selectElement(upg[i][0]).style["box-shadow"] = insetBorder(thatNumber/8,thatNumber/8,thatNumber/8,thatNumber/8,0,["black",upgrades[upg[i][0]].color,"black",upgrades[upg[i][0]].color])+`, 0px ${thatNumber/4}px 0px black, 0px ${thatNumber/4}px ${thatNumber/4}px black`
 					selectElement(upg[i][0]).style["border-radius"] = `${thatNumber/4}px`
 					selectElement(upg[i][0]).addEventListener("click", function() {buyIt(upg[i][0])})
-					centerElement(upg[i][0],upg[i][1]+offset[0],-window.innerHeight/2+thatNumber*4+upg[i][2]+thatNumber*2+offset[1])
+					centerElement(upg[i][0],upg[i][1],upg[i][2])
 					selectElement(upg[i][0]).innerHTML = upgradeText(upg[i][0])
+					smoothTreeOffset[0] = Math.min(smoothTreeOffset[0],upg[i][1])
+					smoothTreeOffset[1] = Math.max(smoothTreeOffset[1],upg[i][2])
+					updatePosition()
 				}
 				if(!selectElement(upg[i][0]))
 					continue
@@ -953,7 +959,8 @@
 			}
 			if(gameStuff.upgrades["7"].neq(0) || gameStuff.upgrades["10"].neq(0) || gameStuff.prestigeAchieved[0]){
 				if(!selectElement("tab0")){
-					createElement("tab0")
+					createElement("tab0","tabList0")
+					selectElement("tab0").style.position = `relative`
 					selectElement("tab0").style.height =  `${thatNumber*2}px`
 					selectElement("tab0").style.width =  `${thatNumber*6}px`
 					selectElement("tab0").style["background-color"] =  `darkred`
@@ -962,10 +969,15 @@
 					selectElement("tab0").style["box-shadow"] = `inset 0px 0px ${thatNumber/2}px black`
 					selectElement("tab0").innerHTML = `<span style="pointer-events: none; text-shadow: ${addSolidTextShadow(thatNumber/16,"black")}; color:red;position: absolute; width: ${thatNumber*14}; transform: translate3d(-50%, ${thatNumber}%,0); font-size:${thatNumber}px;">POINTS</span>`
 					selectElement("tab0").addEventListener("click", function() {gameStuff.tab = 0; selectElement("background").style.filter = ""})
-					centerElement("tab0", -thatNumber*6, -window.innerHeight/2+thatNumber*6)
 				}
 				if(!selectElement("tab1")){
-					createElement("tab1")
+					if(selectElement("tab0")){
+						createElement("bruh","tabList0")
+						selectElement("bruh").style.position = `relative`
+						selectElement("bruh").style.width = thatNumber
+					}
+					createElement("tab1","tabList0")
+					selectElement("tab1").style.position = `relative`
 					selectElement("tab1").style.height =  `${thatNumber*2}px`
 					selectElement("tab1").style.width =  `${thatNumber*14}px`
 					selectElement("tab1").style["background-color"] =  `firebrick`
@@ -974,7 +986,6 @@
 					selectElement("tab1").style["box-shadow"] = `inset 0px 0px ${thatNumber/2}px black`
 					selectElement("tab1").innerHTML = `<span style="pointer-events: none;  text-shadow: ${addSolidTextShadow(thatNumber/16,"black")}; color:crimson; position: absolute; width: ${thatNumber*14}; transform: translate3d(-50%, ${thatNumber}%,0); font-size:${thatNumber}px;">ANOTHER POINTS</span>`
 					selectElement("tab1").addEventListener("click", function() {gameStuff.tab = 1; selectElement("background").style.filter = "hue-rotate(93.7deg) brightness(75%) contrast(200%)"})
-					centerElement("tab1", thatNumber*6, -window.innerHeight/2+thatNumber*6)
 				}
 			}
 			else{
@@ -985,7 +996,7 @@
 			}
 			if(gameStuff.upgrades["10"].neq(0) || gameStuff.prestigeAchieved[0]){
 				if(!selectElement("prestige0")){
-					createElement("prestige0")
+					createElement("prestige0", "tab0")
 					selectElement("prestige0").style.height =  `${thatNumber/2}px`
 					selectElement("prestige0").style.width =  `${thatNumber*4}px`
 					selectElement("prestige0").style["background-color"] =  `darkred`
@@ -996,7 +1007,7 @@
 					selectElement("prestige0").innerHTML = `<span style="pointer-events: none; text-shadow: ${addSolidTextShadow(thatNumber/16,"black")}; color:red;position: absolute; width: ${thatNumber*14}; transform: translate3d(-50%, -${thatNumber/2}%,0); font-size:${thatNumber/2}px;">+${prestigePointGains()[0]}</span>`
 					selectElement("prestige0").addEventListener("click", function() {prestige(0)})
 				}
-				centerElement("prestige0", -thatNumber*6, -window.innerHeight/2+thatNumber*7.375)
+				centerElementRelativeToAnotherElement("prestige0", "tab0", 0, thatNumber*1.25)
 			}
 			else{
 				if(selectElement("prestige0"))
@@ -1026,25 +1037,15 @@
 		}
 
 		window.addEventListener("resize", function(){
-			let offset = [pushToTheRight[1],thatNumber*3+(gameStuff.upgrades["7"].gte(1) || gameStuff.prestigeAchieved[0]?thatNumber*3:0)]
+			selectElement("pointsList").style.left = window.innerWidth-208
+			selectElement("toggleList").style.left = window.innerWidth-208
 			updatePosition()
-			selectElement("pointsList").style.left = window.innerWidth-thatNumber-200
-			centerElement("points",scrollX,-window.innerHeight/2+thatNumber+40)
-			if(selectElement("tab0"))
-			centerElement("tab0", -thatNumber*6+scrollX, -window.innerHeight/2+thatNumber*6)
-			if(selectElement("tab1"))
-			centerElement("tab1", thatNumber*6+scrollX, -window.innerHeight/2+thatNumber*6)
 		})
 
 		window.addEventListener("scroll", function(){
-			let offset = [pushToTheRight[1],thatNumber*3+(gameStuff.upgrades["7"].gte(1) || gameStuff.prestigeAchieved[0]?thatNumber*3:0)]
+			selectElement("pointsList").style.left = window.innerWidth-208
+			selectElement("toggleList").style.left = window.innerWidth-208
 			updatePosition()
-			selectElement("pointsList").style.left = window.innerWidth-thatNumber-200
-			centerElement("points",scrollX,-window.innerHeight/2+thatNumber+40)
-			if(selectElement("tab0"))
-			centerElement("tab0", -thatNumber*6+scrollX, -window.innerHeight/2+thatNumber*6)
-			if(selectElement("tab1"))
-			centerElement("tab1", thatNumber*6+scrollX, -window.innerHeight/2+thatNumber*6)
 		})
 		
 		function getPointGens(){
@@ -1074,9 +1075,6 @@
 			multAnother = multAnother.mul(gameStuff.upgrades["A|7:B"].neq(0)?upgrades["A|5:B"].effect():1)
 			multAnother = multAnother.mul(gameStuff.upgrades["10"].neq(0)?2.5:1)
 			
-			addPoint =  selectElement('pause').innerHTML=='PAUSE'?addPoint:new Decimal(0)
-			addAnother = selectElement('pause').innerHTML=='PAUSE'?addAnother:new Decimal(0)
-			
 			return [addPoint.mul(multPoint), addAnother.mul(multAnother)]
 		}
 		
@@ -1093,15 +1091,14 @@
 		selectElement("newsBlank").style["background-color"] = "white"
 		selectElement("newsBlank").style["border-top"] = "4px black solid"
 		selectElement("newsBlank").style["border-bottom"] = "4px black solid"
-		selectElement("newsBlank").style["box-shadow"] = `0px 0px 52px black, inset 0px ${thatNumber/2}px ${thatNumber/2}px -${thatNumber/2}px black, inset 0px -${thatNumber/2}px ${thatNumber/2}px -${thatNumber/2}px black`
+		selectElement("newsBlank").style["box-shadow"] = `0px 0px 52px 200px black, inset 0px ${thatNumber/2}px ${thatNumber/2}px -${thatNumber/2}px black, inset 0px -${thatNumber/2}px ${thatNumber/2}px -${thatNumber/2}px black`
 			
 		
 		function runThisShit(){
-			time[1] = new Decimal(Date.now())
-			time[2] = time[1].sub(time[0]).div(1000).add(gameStuff.offlineTime.div(10))
+			time[1] = new Decimal(Date.now()).sub(time[0]).div(1000).add(gameStuff.offlineTime.div(10))
 			time[0] = new Decimal(Date.now())
 			if(gameStuff.offlineTime.gte(0.1)) gameStuff.offlineTime = gameStuff.offlineTime.lt(0.1)?new Decimal(0):gameStuff.offlineTime.mul(0.9)
-			newsIncremental -= thatNumber*10*time[2];
+			newsIncremental -= thatNumber*10*time[1];
 			if(newsIncremental<-window.innerWidth-selectElement("news").getBoundingClientRect().width/2){
 				selectElement("news").innerHTML = news[Math.floor(Math.random()*news.length)]
 				newsIncremental = window.innerWidth+selectElement("news").getBoundingClientRect().width/2
@@ -1111,61 +1108,66 @@
 				selectElement("tab"+gameStuff.tab).click()
 				youShouldSwitchTabsNOW = false
 			}
-			gameStuff.points = gameStuff.points.add(getPointGens()[0].mul(time[2]))
-			gameStuff.anotherPoints = gameStuff.anotherPoints.add(getPointGens()[1].mul(time[2]))
-			gameStuff["A|5:B"].xp = selectElement('pause').innerHTML=='PAUSE'?gameStuff.upgrades["A|5:B"].neq(0)?gameStuff["A|5:B"].xp.add(new Decimal(1).mul(gameStuff.upgrades["A|6:B"].neq(0)?gameStuff["A|5:B"].level:1).mul(time[2])):gameStuff["A|5:B"].xp:gameStuff["A|5:B"].xp
+			gameStuff.points = gameStuff.points.add(getPointGens()[0].mul(time[1]))
+			gameStuff.anotherPoints = gameStuff.anotherPoints.add(getPointGens()[1].mul(time[1]))
+			gameStuff["A|5:B"].xp = gameStuff.upgrades["A|5:B"].neq(0)?gameStuff["A|5:B"].xp.add(new Decimal(1).mul(gameStuff.upgrades["A|6:B"].neq(0)?gameStuff["A|5:B"].level:1).mul(time[1])):gameStuff["A|5:B"].xp
+			
 			if(gameStuff["A|5:B"].xp.gte(upgrades["A|5:B"].xpRequirement())){
 				gameStuff["A|5:B"].xp = gameStuff["A|5:B"].xp.sub(upgrades["A|5:B"].xpRequirement())
 				gameStuff["A|5:B"].level = gameStuff["A|5:B"].level.add(1)
 			}
-			gameStuff["A|5:C"] = gameStuff["A|5:C"].sub(Decimal.mul(gameStuff.upgrades["A|6:C"].neq(0)?15:25, time[2]).mul(gameStuff.upgrades["A|8:C"].neq(0)&&gameStuff["A|5:C"].gt(2250)?667.5/15:1)).max(0)
+			gameStuff["A|5:C"] = gameStuff["A|5:C"].sub(Decimal.mul(gameStuff.upgrades["A|6:C"].neq(0)?15:25, time[1]).mul(gameStuff.upgrades["A|8:C"].neq(0)&&gameStuff["A|5:C"].gt(2250)?667.5/15:1)).max(0)
 			gameStuff.whatTimeIsIt = Date.now()
-			centerElement("points",scrollX,-window.innerHeight/2+thatNumber+40)
-			let pointsText = `Points: ${gameStuff.points.toFixed(2)}`
-			if(gameStuff.upgrades["7"].neq(0) || gameStuff.upgrades["10"].neq(0) || gameStuff.prestigeAchieved[0]) pointsText += `<br>Another points: ${gameStuff.anotherPoints.toFixed(2)}`
-			if(gameStuff.prestigeAchieved[0]) pointsText += `<br>Prestige points: ${gameStuff.prestigePoints.toFixed(2)}`
+			let pointsText = `Points: ${gameStuff.points.toFixedNotation(2)}`
+			if(gameStuff.upgrades["7"].neq(0) || gameStuff.upgrades["10"].neq(0) || gameStuff.prestigeAchieved[0]) pointsText += `<br>Another points: ${gameStuff.anotherPoints.toFixedNotation(2)}`
+			if(gameStuff.prestigeAchieved[0]) pointsText += `<br>Prestige points: ${gameStuff.prestigePoints.toFixedNotation(2)}`
 			selectElement("pointsList").innerHTML = `${pointsText}`
-			selectElement("points").innerHTML=`<br><br><br><br><h1>You have ${[gameStuff.points,gameStuff.anotherPoints][gameStuff.tab].toFixed(2)} ${["points","another points"][gameStuff.tab]}<br>(${getPointGens()[gameStuff.tab].toFixed(2)}/sec)${gameStuff.offlineTime.gte(0.1)?" "+gameStuff.offlineTime.round()+" offline seconds left":""}</h1>`
-			selectElement("points").style.width = window.innerWidth-20+"px"
+			selectElement("points").innerHTML=`<br><br><br><br><br><br><h1>You have ${[gameStuff.points,gameStuff.anotherPoints][gameStuff.tab].toFixedNotation(2)} ${["points","another points"][gameStuff.tab]}<br>(${getPointGens()[gameStuff.tab].toFixedNotation(2)}/sec)${gameStuff.offlineTime.gte(0.1)?" "+gameStuff.offlineTime.round()+" offline seconds left":""}</h1>`
+			selectElement("points").style.width = "450px"
 			centerElement("news",newsIncremental,-window.innerHeight/2+thatNumber)
 			if(gameStuff.currentSaveFile) localStorage.setItem("xxxolegxxx.github.io/tree-roblox-idle-game savefile"+gameStuff.currentSaveFile,JSON.stringify(gameStuff))
 			if(selectElement("A|5:B"))
 				selectElement("A|5:B").style["background-image"] = `linear-gradient(to bottom, black ${upgrades["A|5:B"].xpRequirement().sub(gameStuff["A|5:B"].xp).div(upgrades["A|5:B"].xpRequirement()).mul(100).sub(10)}%, rgb(78,0,0) ${upgrades["A|5:B"].xpRequirement().sub(gameStuff["A|5:B"].xp).div(upgrades["A|5:B"].xpRequirement()).mul(100).add(10)}%)`
 		}
-			centerElement("points",scrollX,-window.innerHeight/2+thatNumber+40)
-			selectElement("saveFile1").style.height = thatNumber*1.5
+			selectElement("saveFile1").style.height = thatNumber*1.5-4
 			selectElement("saveFile1").style.width = thatNumber*5
-			selectElement("saveFile1").style.top = thatNumber*4
-			selectElement("saveFile1").style.left = thatNumber
+			selectElement("points").style.left = "50%"
+			selectElement("points").style.transform = "translate3d(-50%,0,0)"
+			selectElement("saveFile1").style.top = thatNumber*2+8
+			selectElement("saveFile1").style.left = 0
 			selectElement("saveFile2").style.height = thatNumber*1.5
 			selectElement("saveFile2").style.width = thatNumber*5
-			selectElement("saveFile2").style.top = thatNumber*5.5-4
-			selectElement("saveFile2").style.left = thatNumber
+			selectElement("saveFile2").style.top = thatNumber*3.5
+			selectElement("saveFile2").style.left = 0
 			selectElement("saveFile3").style.height = thatNumber*1.5
 			selectElement("saveFile3").style.width = thatNumber*5
-			selectElement("saveFile3").style.top = thatNumber*7-8
-			selectElement("saveFile3").style.left = thatNumber
+			selectElement("saveFile3").style.top = thatNumber*5-4
+			selectElement("saveFile3").style.left = 0
 			
-			selectElement("export").style.height = thatNumber*3-4
+			selectElement("export").style.height = thatNumber*3-8
 			selectElement("export").style.width = thatNumber*3
-			selectElement("export").style.top = thatNumber*4
-			selectElement("export").style.left = thatNumber*6-4
+			selectElement("export").style.top = thatNumber*2+8
+			selectElement("export").style.left = thatNumber*5-4
 			selectElement("import").style.height = thatNumber*3-4
 			selectElement("import").style.width = thatNumber*3
-			selectElement("import").style.top = thatNumber*7-8
-			selectElement("import").style.left = thatNumber*6-4
+			selectElement("import").style.top = thatNumber*5-4
+			selectElement("import").style.left = thatNumber*5-4
 			selectElement("hardReset").style.height = thatNumber*1.5
 			selectElement("hardReset").style.width = thatNumber*5
-			selectElement("hardReset").style.top = thatNumber*8.5-12
-			selectElement("hardReset").style.left = thatNumber
-			selectElement("toggleOptions").style.height = thatNumber*1.5
+			selectElement("hardReset").style.top = thatNumber*6.5-8
+			selectElement("hardReset").style.left = 0
+			selectElement("toggleOptions").style.height = thatNumber*1.5-4
 			selectElement("toggleOptions").style.width = thatNumber*8-4
-			selectElement("toggleOptions").style.top = thatNumber*10-16
-			selectElement("toggleOptions").style.left = thatNumber
-			selectElement("saveText").style.top = thatNumber*3.25
-			selectElement("saveText").style.left = thatNumber
-			selectElement("pointsList").style.top = thatNumber*4
-			selectElement("pointsList").style.left = window.innerWidth-thatNumber-200
+			selectElement("toggleOptions").style.top = thatNumber*8-8
+			selectElement("toggleOptions").style.left = 0
+			selectElement("saveText").style.top = thatNumber*9+8
+			selectElement("saveText").style.width = thatNumber*8
+			selectElement("saveText").style.left = 0
+			selectElement("pointsList").style.top = thatNumber*2+8
+			selectElement("pointsList").style.left = window.innerWidth-208
+			selectElement("toggleList").style.height = thatNumber*1.5-4
+			selectElement("toggleList").style.top = thatNumber*2.5+200-4
+			selectElement("toggleList").style.left = window.innerWidth-208
 		let bozo = setInterval(runThisShit, 1000/60)
 	</script>
 </body>
