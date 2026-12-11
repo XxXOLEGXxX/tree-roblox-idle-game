@@ -1070,14 +1070,14 @@
       }
     }, {
       key: "toFixedNotation",
-      value: function toFixedNotation(places) {
-		let fullNotations = [""," thousand"," milion"," billion"," trillion"," quadrillion"]
+      value: function toFixedNotation(places,fuck=false) {
+		let notations = fuck?["","K","M","B","T","q"]:[""," thousand"," milion"," billion"," trillion"," quadrillion"]
         if (this.layer === 0) {
 			let result = [0, this.mag]
 			while(result[1]>1000){
 				result = [result[0]+1,result[1]/1000]
 			}
-			return (this.sign * result[1]).toFixed(places)+fullNotations[result[0]]+(result[1]>=2?"s":""); 
+			return (this.sign * result[1]).toFixed(places)+notations[result[0]]+(result[1]>=2**this.mag>=1000?"s":""); 
         }
 		return this.toStringWithDecimalPlaces(places);
       }
